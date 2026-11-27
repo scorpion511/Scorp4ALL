@@ -152,7 +152,7 @@ function startScorp4All() {
 
 (function () {
   var PASS_HASH = 2138144283;
-  if (sessionStorage.getItem("scorp_auth") === String(PASS_HASH)) {
+  if (localStorage.getItem("scorp_auth") === String(PASS_HASH)) {
     startScorp4All();
     return;
   }
@@ -239,7 +239,7 @@ function startScorp4All() {
       return;
     }
     clearInterval(matrixTimer);
-    sessionStorage.setItem("scorp_auth", String(PASS_HASH));
+    localStorage.setItem("scorp_auth", String(PASS_HASH));
     ov.parentNode.removeChild(ov);
     setTimeout(startScorp4All, 150);
   }
